@@ -1,25 +1,25 @@
 # Alpha-EMST
 
-Project for Data Structures and Algorithms - A.Y. 2025/26
+Java implementation of the **α-Euclidean Minimum Spanning Tree (α-EMST)**, written for the Data Structures and Algorithms course at the University of Padua (A.Y. 2025/26).
 
 ## Description
 
-Implementation of an algorithm to compute the **α-Euclidean Minimum Spanning Tree (α-EMST)** of a set of points in the plane.
-
-Given a set of points, the program computes a minimum spanning tree with the constraint that each edge has weight (Euclidean distance) ≤ α.
+Given a set of points in the plane, the program computes a minimum spanning tree in which every edge has weight (Euclidean distance) ≤ α. If no such tree exists, it prints `FAIL`.
 
 ## Algorithm
 
-I implemented **Prim's algorithm** with an **adaptable priority queue** as suggested in the project specification.
+The program uses **Prim's algorithm** with an **adaptable priority queue** (`MinPQ`), a min-heap written from scratch that supports:
 
-The priority queue (MinPQ) allows:
-- Insert elements in O(log n)
-- Extract minimum in O(log n)
-- Update keys in O(log n)
+- insertion in O(log n)
+- minimum extraction in O(log n)
+- key update in O(log n)
 
-This achieves **O(n log n)** complexity for queue operations.
+## Complexity
+
+Any two points can be connected, so the graph is complete and the algorithm computes **O(n²)** distances. Each key update costs O(log n), giving a worst case of **O(n² log n)** time. Edges are computed on the fly and never stored all together, so memory usage is **O(n)**.
 
 ## Compilation and Execution
+
 ```bash
 # Compile
 javac EMST.java
@@ -29,32 +29,51 @@ java EMST <input_file> <alpha>
 ```
 
 ### Example
+
 ```bash
-java EMST input.txt 5.0
+java EMST inputs/input_n10.txt 5.0
 ```
+
+```
+16.640986324787455
+(0,1)(3,2)
+(3,2)(5,2)
+(5,2)(6,4)
+(6,4)(5,5)
+(5,5)(6,6)
+(5,5)(3,5)
+(3,5)(2,5)
+(3,5)(3,7)
+(3,7)(2,8)
+```
+
+With α = 3 the same input prints `FAIL`.
 
 ## Input Format
 
-The input file contains points, one per line, in the format:
+One point per line, with integer coordinates:
+
 ```
 (x1,y1)
 (x2,y2)
 ...
 ```
 
+Sample files with 10, 1,000 and 100,000 points are in `inputs/`.
+
 ## Output Format
 
-- If an α-EMST exists: prints the total weight
-- If n ≤ 10: also prints the list of edges in format `(x1,y1)(x2,y2)`
-- If it doesn't exist: prints `FAIL`
+- If an α-EMST exists: the total weight
+- If n ≤ 10: also the list of edges, in the format `(x1,y1)(x2,y2)`
+- If it doesn't exist: `FAIL`
 
 ## Performance
 
-On a test case with 100000 points and α=40, the program takes approximately 1 minute.
+With 100,000 points and α = 40, the program takes 1 to 2 minutes depending on the machine.
 
 ## Structure
 
-- `MinPQ`: Adaptable priority queue implemented as a min-heap
-- `Point`: Represents a point in the plane
-- `Arco`: Represents an edge between two points
-- `calcolaAlpha()`: Implements Prim's algorithm
+- `MinPQ`: adaptable priority queue implemented as a min-heap
+- `Point`: a point in the plane
+- `Arco`: an edge between two points
+- `calcolaEMST()`: Prim's algorithm with the α constraint
