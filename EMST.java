@@ -2,7 +2,7 @@
  * EMST con algoritmo di Prim e Priority Queue.
  * 
  * Ho implementato l'algoritmo di Prim usando una MinPQ che permette
- * di aggiornare le chiavi in O(logn). Questo dà O(nlogn) operazioni sulla coda.
+ * di aggiornare le chiavi in O(logn). Caso peggiore: O(n^2 logn).
  * 
  * Con 100000 punti e a = 40 ci mette 1 minuto e 7 secondi.
  * Ho valutato tecniche come spatial grid (circa 10 sec) ma ho preferito seguire
